@@ -10,7 +10,7 @@ A feladatot a Model-View mintára készítettem el. Létrehoztam egy AmobaModel 
 
 ## osztálydiagram
 
-![osztálydiagram](osztálydiagram.png)
+![osztálydiagram](osztalydiagram.png)
 
 ## típusok osztályleírása
 
