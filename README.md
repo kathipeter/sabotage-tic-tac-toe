@@ -1,18 +1,18 @@
 Kathi Péter  
 
-## Feladat leírása
+## Leírás
 
-Készítsünk programot, amellyel a közismert amőba játék következő változatát játszhatjuk. Adott egy n × n-es tábla, amelyen a két játékos felváltva X, illetve O jeleket helyez el. Csak olyan mezőre tehetünk jelet, amely még üres. A játék akkor ér véget, ha betelik a tábla (döntetlen), vagy valamelyik játékos kirak 5 egymással szomszédos jelet vízszintesen, függőlegesen vagy átlósan. A program minden lépésnél jelezze, hogy melyik játékos következik, és a tábla egy üres mezőjét kijelölve helyezhessük el a megfelelő jelet. A kiszúrás a játékban az, hogy ha egy játékos eléri a 3 egymással szomszédos jelet, akkor a program automatikusan törli egy jelét egy véletlenszerűen kiválasztott pozícióról (nem biztos, hogy a hármasból), ha pedig 4 egymással szomszédos jelet ér el, akkor pedig kettőt. A program biztosítson lehetőséget új játék kezdésére a táblaméret megadásával (6×6, 10×10, 14×14), és ismerje fel, ha vége a játéknak. Ekkor jelenítse meg, hogy melyik játékos győzött (ha nem lett döntetlen), majd kezdjen automatikusan új játékot.
+Adott egy n × n-es tábla, amelyen a két játékos felváltva X, illetve O jeleket helyez el. Csak olyan mezőre tehetünk jelet, amely még üres. A játék akkor ér véget, ha betelik a tábla (döntetlen), vagy valamelyik játékos kirak 5 egymással szomszédos jelet vízszintesen, függőlegesen vagy átlósan. A program minden lépésnél jelezze, hogy melyik játékos következik, és a tábla egy üres mezőjét kijelölve helyezhessük el a megfelelő jelet. A kiszúrás a játékban az, hogy ha egy játékos eléri a 3 egymással szomszédos jelet, akkor a program automatikusan törli egy jelét egy véletlenszerűen kiválasztott pozícióról (nem biztos, hogy a hármasból), ha pedig 4 egymással szomszédos jelet ér el, akkor pedig kettőt. A program biztosít lehetőséget új játék kezdésére a táblaméret megadásával (6×6, 10×10, 14×14), és felismeri, ha vége a játéknak. Ekkor megjeleníti, hogy melyik játékos győzött (ha nem lett döntetlen), majd automatikusan új játékot kezd.
 
-## program tervezete
+## Program tervezete
 
 A feladatot a Model-View mintára készítettem el. Létrehoztam egy AmobaModel osztályt, ami nem ismeri a grafikus felületet, kizárólag a játék logikáját, szabályait tartalmazza. A MainFrame osztály felelős a grafikus felület megjelenítéséért, illetve a felhasználóval történő interakciók kezeléséért. A kettő osztályt a ModelListener interfész köti össze, úgy hogy a modell értesíti a nézetet, ha egy mező megváltozott vagy vége a játéknak. Ezt a MainFrame osztály valósítja meg. Ez biztosítja, hogy a játék logikája és a grafikus felület független maradjon egymástól.
 
-## osztálydiagram
+## Osztálydiagram
 
 ![osztálydiagram](osztalydiagram.png)
 
-## típusok osztályleírása
+## Típusok osztályleírása
 
 * **Player:** Felsorolási típus. Egy mező állapotát reprezentálja, aszerint, hogy ki áll rajta.
 * **Point:** Segédosztály, amely egy mező koordinátáit tárolja, illetve getterekkel visszaadja azokat.
